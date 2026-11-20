@@ -35,6 +35,9 @@ export default defineConfig({
       // Hanya cangkang aplikasi yang di-cache. Semua panggilan API (lintas origin) selalu ke jaringan.
       workbox: {
         navigateFallback: "/index.html",
+        // /auth/* adalah navigasi top-level ke API (OAuth Google + callback), bukan rute SPA. Tanpa pengecualian ini,
+        // service worker menjawabnya dari cache precache dengan index.html sehingga SPA menampilkan "Halaman tidak ditemukan".
+        navigateFallbackDenylist: [/^\/auth\//],
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         skipWaiting: true,
         clientsClaim: true,
